@@ -1,0 +1,38 @@
+{
+  "name": "ink-boil",
+  "version": "1.0.0",
+  "description": "Hand-redrawn 'ink boil' for any image: 1-bit black ink, lines that wobble and redraw ~8x a second, crawling edge grain, handwritten captions. Dependency-free WebGL engine + React component + CLI tools + Claude skill.",
+  "license": "MIT",
+  "type": "module",
+  "keywords": ["webgl", "shader", "ink", "manga", "line-boil", "boiling-lines", "rotoscope", "1-bit", "react", "claude-skill"],
+  "main": "./dist/ink-boil.esm.js",
+  "module": "./dist/ink-boil.esm.js",
+  "types": "./dist/types/ink-boil-engine.d.ts",
+  "exports": {
+    ".": { "types": "./dist/types/ink-boil-engine.d.ts", "import": "./dist/ink-boil.esm.js" },
+    "./react": { "types": "./dist/types/InkBoil.d.ts", "import": "./dist/InkBoil.esm.js" }
+  },
+  "files": ["dist", "src", "tools", "docs", "README.md", "LICENSE"],
+  "sideEffects": false,
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json",
+    "build": "npm run build:iife && npm run build:esm && npm run build:react && npm run build:types",
+    "build:iife": "esbuild src/ink-boil-engine.ts --bundle --format=iife --global-name=InkBoil --target=es2019 --minify --outfile=dist/ink-boil-engine.iife.js",
+    "build:esm": "esbuild src/ink-boil-engine.ts --bundle --format=esm --target=es2019 --minify --outfile=dist/ink-boil.esm.js",
+    "build:react": "esbuild src/InkBoil.tsx --bundle --format=esm --target=es2019 --jsx=automatic --external:react --external:react/jsx-runtime --minify --outfile=dist/InkBoil.esm.js",
+    "build:types": "tsc -p tsconfig.types.json",
+    "package:skill": "python3 scripts/package_skill.py",
+    "examples": "python3 scripts/build_examples.py",
+    "test": "npm run typecheck && npm run build && python3 scripts/check_repo.py"
+  },
+  "peerDependencies": { "react": ">=17" },
+  "peerDependenciesMeta": { "react": { "optional": true } },
+  "devDependencies": {
+    "@types/react": "^18.3.0",
+    "@types/react-dom": "^18.3.0",
+    "esbuild": "^0.25.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "typescript": "^5.6.0"
+  }
+}

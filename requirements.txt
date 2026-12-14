@@ -1,0 +1,4 @@
+numpy>=1.24
+opencv-python-headless>=4.8
+pillow>=10
+playwright>=1.40   # only for tools/verify_boil.py and tools/tsx_smoke_test.py  (then: playwright install chromium)

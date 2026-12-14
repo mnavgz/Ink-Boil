@@ -1,0 +1,21 @@
+name: ci
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: npm install
+      - run: npm test
+      - name: dist is up to date
+        run: git diff --exit-code -- dist/ink-boil-engine.iife.js dist/ink-boil.esm.js
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - run: pip install numpy opencv-python-headless pillow playwright && playwright install --with-deps chromium
+      - name: end-to-end look & cadence check
+        run: |
+          python tools/make_plate.py examples/source/astronaut.jpg /tmp/p.png --aspect 4:3
+          python tools/build_html.py /tmp/p.html /tmp/p.png
+          python tools/verify_boil.py /tmp/p.html --size 960x720 --seconds 4 --out /tmp/verify

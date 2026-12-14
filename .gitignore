@@ -1,0 +1,8 @@
+node_modules/
+__pycache__/
+*.pyc
+verify/
+smoke*.png
+.DS_Store
+# dist/ is committed on purpose so `build_html.py` works without Node; rebuild with `npm run build`
+dist/skill/

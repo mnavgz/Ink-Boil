@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>__TITLE__</title>
+<style>
+/*__FONTFACE__*/
+html, body { margin: 0; height: 100%; background: __PAPER__; }
+body { display: grid; place-items: center; overflow: hidden; }
+#stage { width: min(100vw, calc(100vh * __ASPECT__)); cursor: pointer; -webkit-tap-highlight-color: transparent; }
+canvas { display: block; width: 100%; height: auto; }
+noscript { font: 16px sans-serif; }
+</style>
+</head>
+<body>
+<div id="stage"><canvas id="c" aria-label="__ALT__" role="img"></canvas></div>
+<noscript>This page needs JavaScript and WebGL.</noscript>
+<script>/*__ENGINE__*/</script>
+<script>
+(function () {
+  var CONFIG = /*__CONFIG__*/;
+  var canvas = document.getElementById("c");
+  try {
+    var boil = InkBoil.createInkBoil(canvas, CONFIG);
+    window.inkBoil = boil;                         // handle for tests / the console
+    window.frame = function (t) { boil.frame(t); };   // deterministic render at time t (seconds)
+    var stage = document.getElementById("stage");
+    stage.addEventListener("click", function () { boil.next(); });
+    addEventListener("keydown", function (e) { if (e.key === " " || e.key === "ArrowRight") { e.preventDefault(); boil.next(); } });
+    boil.ready.catch(function (e) { console.error(e); });
+  } catch (e) {
+    console.error(e); document.getElementById("stage").textContent = "WebGL is not available in this browser.";
+  }
+})();
+</script>
+</body>
+</html>

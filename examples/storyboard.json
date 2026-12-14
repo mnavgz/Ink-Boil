@@ -1,0 +1,9 @@
+{
+  "shots": [
+    { "plate": "plates/cameraman.png", "duration": 4,
+      "captions": [ { "text": "who's that guy?", "at": 0.6 } ] },
+    { "plate": "plates/astronaut.png", "duration": 7,
+      "captions": [ { "text": "She's yours", "at": 0.1 },
+                    { "text": "you wanna hold her?", "at": 3.6, "y": 0.31, "size": 0.05 } ] }
+  ]
+}
